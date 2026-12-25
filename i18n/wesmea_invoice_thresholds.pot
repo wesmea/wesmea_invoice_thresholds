@@ -1,0 +1,74 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* wesmea_invoice_thresholds
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:243
+msgid "(open advance: %(amount)s)"
+msgstr ""
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:238
+msgid "Amount to be invoiced but lower than limit: %(amount)s"
+msgstr ""
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_warning
+msgid "Invoicing Threshold Notice"
+msgstr ""
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_min
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order_template__wesmea_threshold_min
+msgid "Minimum to Invoice"
+msgstr ""
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:92
+msgid "Only a Sales Manager can change the threshold invoicing settings."
+msgstr ""
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_open_advance_amount
+msgid "Open Down Payment"
+msgstr ""
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order_template__wesmea_threshold_active
+msgid "Orders from this template are only proposed for invoicing above the minimum."
+msgstr ""
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order__wesmea_open_advance_amount
+msgid "Posted down payments (excluding VAT) that are not deducted on an invoice yet."
+msgstr ""
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.constraint,message:wesmea_invoice_thresholds.constraint_sale_order_template_wesmea_threshold_min_positive
+#: model:ir.model.constraint,message:wesmea_invoice_thresholds.constraint_sale_order_wesmea_threshold_min_positive
+msgid "The minimum to invoice must be 0 or more."
+msgstr ""
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_active
+msgid "The order is only proposed for invoicing when the amount to invoice (excluding VAT, minus open down payments) is more than the minimum."
+msgstr ""
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_active
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order_template__wesmea_threshold_active
+msgid "Threshold Invoicing"
+msgstr ""

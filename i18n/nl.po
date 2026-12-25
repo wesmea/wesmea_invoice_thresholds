@@ -1,0 +1,75 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* wesmea_invoice_thresholds
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:243
+msgid "(open advance: %(amount)s)"
+msgstr "(openstaand voorschot: %(amount)s)"
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:238
+msgid "Amount to be invoiced but lower than limit: %(amount)s"
+msgstr "Te factureren bedrag, maar lager dan de drempel: %(amount)s"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_warning
+msgid "Invoicing Threshold Notice"
+msgstr "Melding facturatiedrempel"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_min
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order_template__wesmea_threshold_min
+msgid "Minimum to Invoice"
+msgstr "Minimum te factureren"
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:92
+msgid "Only a Sales Manager can change the threshold invoicing settings."
+msgstr "Enkel een verkoopmanager kan de instellingen van de facturatiedrempel wijzigen."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_open_advance_amount
+msgid "Open Down Payment"
+msgstr "Openstaand voorschot"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order_template__wesmea_threshold_active
+msgid "Orders from this template are only proposed for invoicing above the minimum."
+msgstr "Orders van deze sjabloon worden pas boven het minimum voorgesteld voor facturatie."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order__wesmea_open_advance_amount
+msgid "Posted down payments (excluding VAT) that are not deducted on an invoice yet."
+msgstr "Geboekte voorschotten (excl. btw) die nog niet op een factuur in mindering zijn gebracht."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.constraint,message:wesmea_invoice_thresholds.constraint_sale_order_template_wesmea_threshold_min_positive
+#: model:ir.model.constraint,message:wesmea_invoice_thresholds.constraint_sale_order_wesmea_threshold_min_positive
+msgid "The minimum to invoice must be 0 or more."
+msgstr "Het minimum te factureren bedrag moet 0 of meer zijn."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_active
+msgid "The order is only proposed for invoicing when the amount to invoice (excluding VAT, minus open down payments) is more than the minimum."
+msgstr "De order wordt enkel voorgesteld voor facturatie wanneer het te factureren bedrag (excl. btw, min de openstaande voorschotten) hoger is dan het minimum."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_active
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order_template__wesmea_threshold_active
+msgid "Threshold Invoicing"
+msgstr "Facturatie met drempel"
