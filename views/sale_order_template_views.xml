@@ -8,6 +8,9 @@
             <xpath expr="//group[@name='invoicing']" position="inside">
                 <field name="wesmea_threshold_active"/>
                 <field name="wesmea_threshold_min" invisible="not wesmea_threshold_active"/>
+                <field name="wesmea_threshold_max" invisible="not wesmea_threshold_active"/>
+                <field name="wesmea_max_action" invisible="not wesmea_threshold_active or not wesmea_threshold_max"/>
+                <field name="wesmea_max_invoice" invisible="not wesmea_threshold_active or not wesmea_threshold_max"/>
             </xpath>
         </field>
     </record>

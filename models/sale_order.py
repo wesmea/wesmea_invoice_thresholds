@@ -15,7 +15,19 @@ from odoo.tools import float_is_zero
 
 _logger = logging.getLogger(__name__)
 
-THRESHOLD_FIELDS = ("wesmea_threshold_active", "wesmea_threshold_min")
+# Settings a quotation template carries: copied to the order and kept on duplication.
+TEMPLATE_FIELDS = (
+    "wesmea_threshold_active", "wesmea_threshold_min",
+    "wesmea_threshold_max", "wesmea_max_action", "wesmea_max_invoice",
+)
+# Decisions about one order, and the stored state of the maximum.
+ORDER_FIELDS = (
+    "wesmea_max_mode", "wesmea_max_reason", "wesmea_max_reached",
+    "wesmea_max_invoice_pending", "wesmea_max_invoice_noted",
+)
+THRESHOLD_FIELDS = TEMPLATE_FIELDS + ORDER_FIELDS
+# What an order without template has when nobody chose anything.
+FIELD_DEFAULTS = {"wesmea_max_action": "activity", "wesmea_max_mode": "auto"}
 
 # Everything the amounts depend on.
 AMOUNT_DEPENDS = (
@@ -95,6 +107,12 @@ class SaleOrder(models.Model):
     def _wesmea_may_change_threshold(self):
         return self.env.su or self.env.user.has_group("sales_team.group_sale_manager")
 
+    @staticmethod
+    def _wesmea_setting_of(record, name):
+        """Value of `name` that `record` (order or template, maybe empty) stands for."""
+        value = record[name] if record and name in record._fields else False
+        return value or FIELD_DEFAULTS.get(name, value)
+
     @api.model_create_multi
     def create(self, vals_list):
         orders = super().create(vals_list)
@@ -103,9 +121,8 @@ class SaleOrder(models.Model):
             for order, vals in zip(orders, vals_list):
                 if from_context or any(name in vals for name in THRESHOLD_FIELDS):
                     template = order.sale_order_template_id
-                    # An empty template gives False / 0.0.
                     order._wesmea_check_threshold_rights(
-                        {name: template[name] for name in THRESHOLD_FIELDS}
+                        {name: self._wesmea_setting_of(template, name) for name in THRESHOLD_FIELDS}
                     )
         return orders
 
@@ -115,18 +132,19 @@ class SaleOrder(models.Model):
             # Saving the value of a newly chosen template, or the current value, is fine.
             template = self.env["sale.order.template"].browse(vals.get("sale_order_template_id"))
             for order in self:
-                source = template or order
                 for name in changed:
-                    if vals[name] != source[name]:
+                    source = template if template and name in TEMPLATE_FIELDS else order
+                    if (vals[name] or FIELD_DEFAULTS.get(name, vals[name])) != self._wesmea_setting_of(source, name):
                         order._wesmea_check_threshold_rights({name: vals[name]})
         return super().write(vals)
 
     def copy(self, default=None):
         orders = super().copy(default)
-        if not set(THRESHOLD_FIELDS) & set(default or {}):
+        if not set(TEMPLATE_FIELDS) & set(default or {}):
             for source, order in zip(self, orders):
-                # sudo: duplicating keeps the settings, also for sales users.
-                order.sudo().write({name: source[name] for name in THRESHOLD_FIELDS})
+                # sudo: duplicating keeps the settings, also for sales users. A manual
+                # block or release belongs to the original order and is not copied.
+                order.sudo().write({name: source[name] for name in TEMPLATE_FIELDS})
         return orders
 
     # ------------------------------------------------------------------

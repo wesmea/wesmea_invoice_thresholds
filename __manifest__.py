@@ -1,23 +1,28 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WESMEA Invoice Thresholds',
-    'version': '20.0.1.0.1',
+    'version': '20.0.2.2.2',
     'category': 'Sales',
-    'summary': 'Do not propose small amounts for invoicing: a minimum per sales order',
+    'summary': 'A minimum and a maximum amount to invoice per sales order',
     'description': """
-Threshold Invoicing per sales order: the order only becomes "To Invoice" when the amount to be
-invoiced (excluding VAT, minus open down payments) is more than a minimum.
+Threshold Invoicing per sales order: a minimum and a maximum, excluding VAT.
 
-* Switch and minimum on the sales order, copied from the quotation template.
-* Below the minimum the order shows the amount that is waiting.
-* Only Sales Managers change the settings.
+* Minimum: the order only becomes "To Invoice" when the amount to invoice (minus open down
+  payments) is more than it. Below it the order shows the amount that is waiting.
+* Maximum (optional): when the unpaid and not yet invoiced amount reaches it, a To-Do, a warning
+  or a lock on new time. A Sales Manager can also block or release an order by hand. It is checked
+  when time is booked and when an invoice is paid, and shows the down payment needed.
+  Optionally a draft invoice of all that is to invoice, each time the maximum is reached.
+* Settings on the sales order, copied from the quotation template; only Sales Managers change them.
 * Invoicing by hand stays possible.
 """,
     'author': 'Wesmea',
     'website': 'https://www.wesmea.com',
     'license': 'OPL-1',
-    'depends': ['sale_management'],
+    'depends': ['sale_management', 'sale_timesheet'],
     'data': [
+        'data/mail_activity_type_data.xml',
+        'data/ir_cron_data.xml',
         'views/sale_order_views.xml',
         'views/sale_order_template_views.xml',
     ],

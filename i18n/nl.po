@@ -13,22 +13,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
 #. module: wesmea_invoice_thresholds
 #. odoo-python
-#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:243
+#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:263
 msgid "(open advance: %(amount)s)"
 msgstr "(openstaand voorschot: %(amount)s)"
 
 #. module: wesmea_invoice_thresholds
 #. odoo-python
-#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:238
+#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:258
 msgid "Amount to be invoiced but lower than limit: %(amount)s"
 msgstr "Te factureren bedrag, maar lager dan de drempel: %(amount)s"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order__wesmea_max_mode
+msgid "Automatic: compares the open amount with the maximum. Blocked: the maximum counts as reached until you change this. Released: never reached until you change this."
+msgstr "Automatisch: vergelijkt het openstaande bedrag met het maximum. Geblokkeerd: het maximum geldt als bereikt tot u dit wijzigt. Vrijgegeven: nooit bereikt tot u dit wijzigt."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_max
+msgid "Excluding VAT: unpaid invoices and work not invoiced yet, minus open down payments. 0 means no maximum."
+msgstr "Excl. btw: onbetaalde facturen en nog niet gefactureerd werk, min de openstaande voorschotten. 0 betekent geen maximum."
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:92
+msgid "Give a reason for blocking or releasing the order."
+msgstr "Geef een reden op om de order te blokkeren of vrij te geven."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_max_warning
+msgid "Invoicing Maximum Notice"
+msgstr "Melding maximumbedrag"
 
 #. module: wesmea_invoice_thresholds
 #: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_warning
 msgid "Invoicing Threshold Notice"
 msgstr "Melding facturatiedrempel"
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:174
+msgid "Invoicing maximum reached (%(maximum)s excl. VAT)."
+msgstr "Maximumbedrag bereikt (%(maximum)s excl. btw)."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_max_mode
+msgid "Maximum Control"
+msgstr "Controle maximum"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_max
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order_template__wesmea_threshold_max
+msgid "Maximum Open Amount"
+msgstr "Maximaal openstaand bedrag"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_max_reached
+msgid "Maximum Reached"
+msgstr "Maximum bereikt"
 
 #. module: wesmea_invoice_thresholds
 #: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_threshold_min
@@ -38,14 +82,37 @@ msgstr "Minimum te factureren"
 
 #. module: wesmea_invoice_thresholds
 #. odoo-python
-#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:92
+#: code:addons/wesmea_invoice_thresholds/models/account_analytic_line.py:32
+msgid "No new time can be booked on %(order)s: its invoicing maximum is reached or the order is blocked. Contact a Sales Manager."
+msgstr "Op %(order)s kan geen nieuwe tijd geboekt worden: het maximumbedrag is bereikt of de order is geblokkeerd. Neem contact op met een verkoopmanager."
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:177
+msgid "No new time can be booked."
+msgstr "Er kan geen nieuwe tijd geboekt worden."
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order.py:101
 msgid "Only a Sales Manager can change the threshold invoicing settings."
 msgstr "Enkel een verkoopmanager kan de instellingen van de facturatiedrempel wijzigen."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_max_exposure
+msgid "Open Amount"
+msgstr "Openstaand bedrag"
 
 #. module: wesmea_invoice_thresholds
 #: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_open_advance_amount
 msgid "Open Down Payment"
 msgstr "Openstaand voorschot"
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:171
+msgid "Order blocked: %(reason)s"
+msgstr "Order geblokkeerd: %(reason)s"
 
 #. module: wesmea_invoice_thresholds
 #: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order_template__wesmea_threshold_active
@@ -56,6 +123,28 @@ msgstr "Orders van deze sjabloon worden pas boven het minimum voorgesteld voor f
 #: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order__wesmea_open_advance_amount
 msgid "Posted down payments (excluding VAT) that are not deducted on an invoice yet."
 msgstr "Geboekte voorschotten (excl. btw) die nog niet op een factuur in mindering zijn gebracht."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_max_reason
+msgid "Reason"
+msgstr "Reden"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.cron,name:wesmea_invoice_thresholds.ir_cron_update_max
+msgid "Sales: Update invoicing maximum"
+msgstr "Verkoop: maximumbedrag bijwerken"
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:215
+msgid "The invoicing maximum of this order is reached."
+msgstr "Het maximumbedrag van deze order is bereikt."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.constraint,message:wesmea_invoice_thresholds.constraint_sale_order_template_wesmea_threshold_max_valid
+#: model:ir.model.constraint,message:wesmea_invoice_thresholds.constraint_sale_order_wesmea_threshold_max_valid
+msgid "The maximum must be empty, or above 0 and at least the minimum."
+msgstr "Het maximum moet leeg zijn, of groter dan 0 en minstens het minimum."
 
 #. module: wesmea_invoice_thresholds
 #: model:ir.model.constraint,message:wesmea_invoice_thresholds.constraint_sale_order_template_wesmea_threshold_min_positive
@@ -73,3 +162,116 @@ msgstr "De order wordt enkel voorgesteld voor facturatie wanneer het te facturer
 #: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order_template__wesmea_threshold_active
 msgid "Threshold Invoicing"
 msgstr "Facturatie met drempel"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_max_action
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order_template__wesmea_max_action
+msgid "When the Maximum is Reached"
+msgstr "Bij bereiken van het maximum"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields.selection,name:wesmea_invoice_thresholds.selection__sale_order__wesmea_max_mode__auto
+msgid "Automatic"
+msgstr "Automatisch"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields.selection,name:wesmea_invoice_thresholds.selection__sale_order__wesmea_max_mode__blocked
+msgid "Blocked"
+msgstr "Geblokkeerd"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields.selection,name:wesmea_invoice_thresholds.selection__sale_order__wesmea_max_mode__released
+msgid "Released"
+msgstr "Vrijgegeven"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields.selection,name:wesmea_invoice_thresholds.selection__sale_order__wesmea_max_action__activity
+#: model:ir.model.fields.selection,name:wesmea_invoice_thresholds.selection__sale_order_template__wesmea_max_action__activity
+msgid "Activity"
+msgstr "Activiteit"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields.selection,name:wesmea_invoice_thresholds.selection__sale_order__wesmea_max_action__warning
+#: model:ir.model.fields.selection,name:wesmea_invoice_thresholds.selection__sale_order_template__wesmea_max_action__warning
+msgid "Warning"
+msgstr "Waarschuwing"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields.selection,name:wesmea_invoice_thresholds.selection__sale_order__wesmea_max_action__lock
+#: model:ir.model.fields.selection,name:wesmea_invoice_thresholds.selection__sale_order_template__wesmea_max_action__lock
+msgid "Lock Time Registration"
+msgstr "Tijdregistratie vergrendelen"
+
+#. module: wesmea_invoice_thresholds
+#: model:mail.activity.type,name:wesmea_invoice_thresholds.mail_activity_type_max
+msgid "Invoicing Maximum Reached"
+msgstr "Maximumbedrag bereikt"
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:180
+msgid "More than %(amount)s incl. VAT has to be paid (open invoices or a down payment) to get below the maximum."
+msgstr "Er moet meer dan %(amount)s incl. btw betaald worden (openstaande facturen of een voorschot) om onder het maximum te komen."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_max_invoice
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order_template__wesmea_max_invoice
+msgid "Create Draft Invoice"
+msgstr "Conceptfactuur maken"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order__wesmea_max_invoice
+#: model:ir.model.fields,help:wesmea_invoice_thresholds.field_sale_order_template__wesmea_max_invoice
+msgid "When the maximum is reached, a draft invoice is made of all that is to invoice."
+msgstr "Bij het bereiken van het maximum wordt een conceptfactuur gemaakt van alles wat te factureren is."
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_max_invoice_pending
+msgid "Invoice Still to Create"
+msgstr "Factuur nog te maken"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_max_invoice_noted
+msgid "Waiting Reason Logged"
+msgstr "Reden van wachten genoteerd"
+
+#. module: wesmea_invoice_thresholds
+#: model:ir.model.fields,field_description:wesmea_invoice_thresholds.field_sale_order__wesmea_max_applies
+msgid "Maximum Applies"
+msgstr "Maximum van toepassing"
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:315
+msgid "The invoice for the reached maximum could not be created: %(error)s"
+msgstr "De factuur voor het bereikte maximum kon niet gemaakt worden: %(error)s"
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:339
+msgid "The invoice of %(amount)s excl. VAT for the reached maximum could not be created: there are still draft invoices. It is created once they are confirmed or deleted."
+msgstr "De factuur van %(amount)s excl. btw voor het bereikte maximum kon niet gemaakt worden: er zijn nog conceptfacturen. Ze wordt gemaakt zodra die bevestigd of verwijderd zijn."
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:346
+msgid "Nothing is left to invoice: follow up the payment of the open invoices."
+msgstr "Er is niets meer te factureren: volg de betaling van de openstaande facturen op."
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:351
+msgid "No invoice was created for the reached maximum: the open down payments are larger than what is to invoice."
+msgstr "Er is geen factuur gemaakt voor het bereikte maximum: de openstaande voorschotten zijn groter dan wat te factureren is."
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:370
+msgid "Draft invoice %(invoice)s created because the invoicing maximum is reached."
+msgstr "Conceptfactuur %(invoice)s gemaakt omdat het maximumbedrag bereikt is."
+
+#. module: wesmea_invoice_thresholds
+#. odoo-python
+#: code:addons/wesmea_invoice_thresholds/models/sale_order_max.py:362
+msgid "Created automatically: the open amount of sales order %(order)s is %(exposure)s excl. VAT, which reaches the invoicing maximum of %(maximum)s excl. VAT."
+msgstr "Automatisch aangemaakt: het openstaande bedrag van verkooporder %(order)s is %(exposure)s excl. btw en bereikt daarmee het maximumbedrag van %(maximum)s excl. btw."

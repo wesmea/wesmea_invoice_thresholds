@@ -1,7 +1,7 @@
 # Milestone invoicing switch, invoicing thresholds and advances: implementation plan
 
 Status: APPROVED (2026-12-25). Release 1 in progress (prototype done, see section 9). Replaces all earlier versions.
-`SAMENVATTING_KLANT.md` in this folder is outdated.
+Overview of what was built: `OVERZICHT_WIJZIGINGEN.md`; client summary: `SAMENVATTING_FACTURATIE.md`.
 
 ## 1. Goal
 
@@ -16,7 +16,7 @@ All threshold and advance comparisons are **excluding VAT**.
 | Module | Place | Content |
 |---|---|---|
 | `wesmea_invoice_thresholds` (new) | `mnt/src/invoicing/` | minimum, maximum, their fields and checks; generic, no milestone knowledge |
-| `wesmea_fish_invoicing` | `mnt/clients/fish-architecten/` | milestone switch, advances, CN button and note, pills; depends on the new module |
+| `wesmea_fish_invoicing` | `mnt/clients/fish-architecten/` | milestone switch, advances, credit banner, pills; depends on the new module |
 | `wesmea_fish_project` | `mnt/clients/fish-architecten/` | release 2 only: task domain hook |
 
 - The new module must also be available under `mnt/clients/` for Odoo.sh (user handles the copy).
@@ -103,21 +103,14 @@ The order is "to invoice" when one of these applies.
 **Negative VAT rate** (mixed rates on one order; all advances, also ordinary ones)
 - Core splits an advance over the VAT rates of the whole order, so deducting it can give a negative base on one rate (problem for the Intervat grids when the period total of that rate is negative).
 - The draft invoice is made with the deduction, and a warning banner asks: "Subtracting the DP results in <amount> for <tax rate>. Keep this deduction, or credit the DP separately."
-- Button **Credit DP separately** (invoicing rights): removes the deduction lines of the advance(s) from the draft, creates the draft credit note for each full advance and adds the note lines (6.3). Doing nothing keeps the deduction; the banner stays while the invoice is draft.
+- Button **Credit DP separately** (invoicing rights): removes the deduction lines of the advance(s) from the draft and creates the draft credit note for each full advance. Doing nothing keeps the deduction; the banner stays while the invoice is draft.
 - A milestone advance larger than the invoice is still not deducted, without question (rule above).
 
-### 6.3 Button "Create CN for DP"
-- On a draft invoice of the order, for a user with invoicing rights, when a reached milestone's posted advance is not deducted **and** that milestone has no hours left to invoice outside this draft. Once per advance.
-- Creates a draft credit note for the full advance and adds two **note lines** (`account.move.line`, `line_note`) to the invoice:
-  1. bold: "As the amount was lower than the DP on invoice <number> dated <date>, a CN for the DP of <amount> will follow"
-  - For the negative VAT case line 1 reads: "As deducting the DP on invoice <number> dated <date> would give a negative VAT amount, a CN for the DP of <amount> will follow".
-  2. bold red: "Total <X>, less <Y> previously paid, ..." (incl. VAT), ending in "remaining credit <Z>" or "amount to pay <Z>"
-- <Y> is the amount actually paid on the advance invoice (also when partly paid). Nothing paid: no line 2.
-- Written once as plain editable text, not recalculated.
-- Nothing is automatic. Deleting the credit note: the user deletes the note lines. A warning banner on the draft invoice shows when a note mentions a credit note that no longer exists.
-- The two lines are also sent in the general note field of the e-invoice (core leaves note lines out of the XML). Printout and Terms and Conditions are not changed by this.
-- The QR code is unchanged (full invoice amount).
-- Printout: a flag on the note line and a small report change for bold/red; check with `wesmea_invoice_pdf_columns`.
+### 6.3 Banner "credit the advance"
+- On a customer invoice (draft or posted) that has hours of a reached milestone, is smaller than that milestone's posted advance (excl. VAT), while the advance is neither deducted nor credited **and** the milestone has no other hours left to invoice.
+- Text: "The invoice for <milestone name, bold> is less than the down payment on invoice <number, link> (<advance total> incl. VAT). On the next line the link "Credit <advance number>" (full credit note). The link needs invoicing rights; it makes the draft credit note and opens it. Several advances: the lowest milestone first.
+- **No note lines on the invoice** (decided 2026-12-26): a confirmed invoice cannot get new lines, so the result would depend on the order of clicking. The credit note itself refers to the advance. Hence no changes to the printout or the e-invoice.
+- Nothing is automatic. Deleting the draft credit note brings the banner back.
 
 ### 6.4 Ordinary advances (made by hand, or after switching off)
 Core behaviour, also when that gives a credit note (negative VAT rate: see 6.2). On orders with milestone billing on, advances are deducted regardless of the wizard option, as today.
@@ -156,10 +149,16 @@ Core behaviour, also when that gives a credit note (negative VAT rate: see 6.2).
 1. Prototype first: does a core credit note restore the advance correctly, with the advance paid, partly paid and unpaid, with VAT and with mixed VAT rates (no VAT group may turn negative on deduction)? It is written as tests that the user runs. Stop and report if not.
    **Done 2026-12-25:** a core credit note settles the advance in all three cases; deleting or cancelling the draft one restores it. "Credited" must be checked on the posted credit note, not `payment_state` (only an unpaid advance becomes `reversed`). The paid amount is readable while the credit note is draft. Mixed VAT rates give a negative rate on deduction: handled in 6.2.
 2. New module: switch, minimum, template settings, status rule, indicator, list column.
-3. Fish: milestone switch and dialog, advance rules, CN button and note, one invoice per order, hour linking, pills, list columns.
-   Built in three parts, each tested before the next: **3a** switch, pills, list column, threshold hooks (built 2026-12-25, to test); **3b** advance deduction rules, To-Do, next advance without hours, one invoice per order, hidden on closed orders; **3c** CN button, note, negative VAT banner, hour linking.
+3. Fish: milestone switch and dialog, advance rules, credit banner, one invoice per order, hour linking, pills, list columns.
+   Built in three parts, each tested before the next: **3a** switch, pills, list column, threshold hooks (built 2026-12-25, tested); **3b** advance deduction rules, To-Do, next advance without hours, one invoice per order, hidden on closed orders, milestone on advance and credit note (built 2026-12-26, to test); **3c** credit banner, negative VAT banner, hour linking (built 2026-12-26, note lines dropped the same day, to test).
 
-**Release 2**: section 8.
+**Release 2**: section 8. Built 2026-12-26, to test. Filled in while building: draft invoices count towards
+the exposure, "in payment" counts as paid, Blocked/Released need a reason and Blocked works without a maximum.
+
+**Added 2026-12-26 (built, to test):** the maximum applies only when milestone invoicing is off; the flag is
+also refreshed when time is booked and when a payment status changes; the order shows the down payment needed.
+Optional "Create Draft Invoice": one draft of all that is to invoice each time the maximum becomes reached,
+waiting while the order has drafts; nothing left gives a To-Do, a net amount of zero or less only a note.
 
 Each release: tests, `nl.po` / `fr.po` / `.pot` for new strings, access rights, module `CLAUDE.md`, version bump.
 
@@ -182,11 +181,9 @@ New, `wesmea_fish_invoicing` (advances posted):
 - advance deducted only by an invoice with hours of its milestone; not deducted when larger than the invoice
 - To-Do created, closed on settlement, removed with its draft invoice
 - next advance without hours creates only the advance
-- CN button: credit note, note lines (paid / partly paid / unpaid), once only, rights, hidden without unsettled advance and while the milestone still has hours to invoice
-- warning banner after the credit note was deleted
-- e-invoice XML contains the two note lines, and nothing extra without them
+- banner: full draft credit note from the draft and from the posted invoice, nothing added to the invoice, back after deleting the credit note, rights, hidden while the milestone still has hours and on documents without hours of the milestone
 - ordinary advance follows core
-- negative VAT rate: banner with amount and rate; button removes the deduction, creates the credit note and the adapted note; no banner otherwise
+- negative VAT rate: banner with amount and rate; button removes the deduction and creates the credit note; no banner otherwise
 - hours linked on a credit note from a non-milestone line
 - consolidated billing off
 - pills: grey, red (open or late hours, draft invoice), yellow (posted unpaid, open advance), green, none when switched off
@@ -201,7 +198,7 @@ Release 2 adds tests for exposure (including open credit notes and closed orders
 - A new ordered-policy order counts its full value towards the maximum.
 - Reached milestone without hours and nothing to invoice: credit from the advance invoice with core "Credit Note".
 - Reminders, Peppol, portal and QR ask the full invoice amount; an overpayment is refunded through the credit note.
-- Deleting a draft invoice does not delete the credit note made from its button.
+- Deleting a draft invoice does not delete the credit note made from its banner.
 - Hours on a task without milestone are never billable while milestone billing is on.
 
 ## 12. To report to Odoo (not patched)
