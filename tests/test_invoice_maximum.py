@@ -148,6 +148,7 @@ class TestInvoiceMaximum(TestSaleCommon):
 
     def test_cron_reaches_and_clears(self):
         order = self._create_order()
+        self.assertEqual(order.wesmea_max_action, "activity", "default when only the amount is given")
         self._deliver(order, 9)
         self._cron()
         self.assertFalse(order.wesmea_max_reached)
@@ -269,6 +270,34 @@ class TestInvoiceMaximum(TestSaleCommon):
         self.env.cr.flush()
         self.assertFalse(order.wesmea_max_reached, "300 of work, 150 paid")
         self._log(task)
+
+    def test_order_line_changes_refresh_the_flag(self):
+        order = self._create_order()
+        line = order.order_line
+        self._deliver(order, 10)
+        self.env.cr.flush()
+        self.assertTrue(order.wesmea_max_reached, "delivered by hand")
+        line.price_unit = 50.0
+        self.env.cr.flush()
+        self.assertFalse(order.wesmea_max_reached, "lower price")
+        line.price_unit = 100.0
+        self.env.cr.flush()
+        self.assertTrue(order.wesmea_max_reached)
+        line.discount = 50.0
+        self.env.cr.flush()
+        self.assertFalse(order.wesmea_max_reached, "discount")
+
+    def test_deleting_a_draft_invoice_refreshes_the_flag(self):
+        order = self._create_order()
+        self._deliver(order, 12)
+        invoice = order._create_invoices()
+        invoice.write({"invoice_line_ids": [
+            Command.update(invoice.invoice_line_ids.id, {"price_unit": 10.0})]})
+        self.env.cr.flush()
+        self.assertFalse(order.wesmea_max_reached, "the draft was lowered to 120")
+        invoice.unlink()
+        self.env.cr.flush()
+        self.assertTrue(order.wesmea_max_reached, "1200 to invoice again")
 
     def test_warning_names_the_down_payment_needed(self):
         order = self._create_order()

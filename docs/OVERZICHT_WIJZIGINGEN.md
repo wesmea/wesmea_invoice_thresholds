@@ -36,7 +36,8 @@ Sales Managers only; others read. Copied from the template when the order is cre
 
 - Open amount = unpaid posted invoices and credit notes + draft invoices + work not invoiced - open down
   payments, excl. VAT. Reached when it is at least the maximum. A closed order only counts what is unpaid.
-- Refreshed when time is booked, when a payment status changes, when the order settings change and by the
+- Refreshed when order lines (delivered quantity, price, discount, taxes) or booked time change, when a payment
+  status changes, when a draft invoice is deleted, when the order settings change and, as a safety net, by the
   daily cron "Sales: Update invoicing maximum".
 - Red banner on the order, with the amount incl. VAT that still has to be paid to get below the maximum.
 

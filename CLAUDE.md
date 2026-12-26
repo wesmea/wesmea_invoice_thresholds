@@ -30,6 +30,10 @@ styles and tables only, so mail programs keep the layout).
 - The reached flag is stored and refreshed on a change of order settings or state, on timesheet
   create/write/unlink and on a payment status change (2.1.0, user decision: a paid down payment is the way to
   unlock), plus the daily cron. Notice shows the down payment needed (incl. VAT, ratio of the order).
+  Since 2.2.3 (user decision) also on order line changes and on deleting a draft invoice; the cron stays for
+  the draft invoices and as safety net. Line changes hook the computes (`_compute_amount`,
+  `_compute_qty_to_invoice`), not `write`: stock and timesheet quantities never pass `write`. Draft invoice
+  edits and cancel already go through `_compute_payment_state`.
 - Lock: only new timesheets and moving one onto a locked order; old entries stay editable (hours too);
   sudo and imports exempt. Picker prefix on the task name only with context
   `hr_timesheet_display_remaining_hours`.
@@ -67,10 +71,17 @@ styles and tables only, so mail programs keep the layout).
   nl/fr are filled; "advance" is "voorschot" (as in the fish module) / "acompte".
 
 - Tests: the `TestSaleCommon` user may not create projects, so create projects and tasks with `sudo()`.
-- Open (test run 2026-12-26): `test_cron_reaches_and_clears` finds no To-Do after the cron reached the
-  maximum, cause unknown; the assert now prints the order's activities.
+- Precompute trap: fields sharing one compute are left empty on `create()` when any of them is given. So
+  `wesmea_max_action` has its own compute (it was empty for orders created with only a maximum: no To-Do).
+  `wesmea_threshold_active` / `_min` still share one.
 
 ## Task log
+- 2026-12-26 | Maximum updated immediately | modules: wesmea_invoice_thresholds | what: new
+  `models/sale_order_line.py`, `account.move.unlink`, 2 tests added; not installed or tested | version:
+  20.0.2.2.2 -> 20.0.2.2.3
+- 2026-12-26 | Empty action on created orders | modules: wesmea_invoice_thresholds | what: own compute for
+  `wesmea_max_action`, assertion added; existing orders with an empty action are not repaired; not re-run |
+  version: unchanged 20.0.2.2.2 (found by the test script)
 - 2026-12-26 | Test log fixes | modules: wesmea_invoice_thresholds (test only) | what: `sudo()` for project and
   task (4 `AccessError`), diagnostic message on the To-Do assert; not re-run | version: unchanged 20.0.2.2.2
 - 2026-12-26 | Overview and client summary | modules: wesmea_invoice_thresholds (docs only),

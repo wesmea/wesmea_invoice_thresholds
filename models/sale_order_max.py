@@ -3,8 +3,9 @@
 Exposure (excluding VAT) is what the customer has not paid or not been invoiced
 for yet. When it reaches the maximum the order gets the chosen action: a To-Do,
 a warning, or a lock on new time. The stored flag ``wesmea_max_reached`` is
-updated when the settings of the order change, when time is booked, when the
-payment status of an invoice changes, and by a daily cron.
+updated when the settings of the order change, when the amounts of a line change,
+when time is booked, when the payment status of an invoice changes, when a draft
+invoice is deleted, and by a daily cron (safety net).
 
 With "Create Draft Invoice" the order also gets one draft invoice, of all that is
 to invoice, each time the maximum becomes reached. It is made by the cron, not
@@ -59,7 +60,7 @@ class SaleOrder(models.Model):
     wesmea_max_action = fields.Selection(
         MAX_ACTIONS,
         string="When the Maximum is Reached",
-        compute="_compute_wesmea_threshold_max",
+        compute="_compute_wesmea_max_action",
         store=True,
         readonly=False,
         precompute=True,
@@ -128,12 +129,18 @@ class SaleOrder(models.Model):
     def _compute_wesmea_threshold_max(self):
         for order in self:
             template = order.sale_order_template_id
-            if template:
-                order.wesmea_threshold_max = template.wesmea_threshold_max
-                order.wesmea_max_action = template.wesmea_max_action or "activity"
-            else:
-                order.wesmea_threshold_max = order.wesmea_threshold_max
-                order.wesmea_max_action = order.wesmea_max_action or "activity"
+            order.wesmea_threshold_max = (
+                template.wesmea_threshold_max if template else order.wesmea_threshold_max)
+
+    # Not shared with the maximum: on create, Odoo leaves the other fields of a shared
+    # compute empty when one of them is given, and without an action there is no To-Do.
+    @api.depends("sale_order_template_id")
+    def _compute_wesmea_max_action(self):
+        for order in self:
+            template = order.sale_order_template_id
+            order.wesmea_max_action = (
+                (template.wesmea_max_action if template else order.wesmea_max_action)
+                or "activity")
 
     @api.depends("sale_order_template_id")
     def _compute_wesmea_max_invoice(self):
