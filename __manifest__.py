@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WESMEA Invoice Thresholds',
-    'version': '20.0.2.2.3',
+    'version': '20.0.2.2.5',
     'category': 'Sales',
     'summary': 'A minimum and a maximum amount to invoice per sales order',
     'description': """

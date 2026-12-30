@@ -75,7 +75,19 @@ styles and tables only, so mail programs keep the layout).
   `wesmea_max_action` has its own compute (it was empty for orders created with only a maximum: no To-Do).
   `wesmea_threshold_active` / `_min` still share one.
 
+## User manual
+`user_manual/facturatie_minimum_en_maximum.md` (read through `wesmea_mcp_user_support`, no dependency). Describes this module
+only, so the milestone rule of `wesmea_fish_invoicing` is not in it. It repeats the open amount formula, the modes, the
+actions and the error texts: when one changed, correct it and set `documented_version` at every bump.
+
 ## Task log
+- 2026-12-30 | Article corrected: lock, reset, draft invoice | modules: wesmea_invoice_thresholds (20.0.2.2.5), wesmea_office_quot
+  (20.0.6.22.5), wesmea_office_google (20.0.1.7.32), wesmea_office_quot_odoo_sign (20.0.3.1.4) | what: this module: the article
+  now says imports and system processes pass the lock, moving time onto a locked order is refused, switching the threshold off
+  resets the mode, the draft invoice follows shortly after; from code; no code, no strings | version: 20.0.2.2.4 -> 20.0.2.2.5
+- 2026-12-30 | User manual step 6a | modules: wesmea_invoice_thresholds (the other modules of this step: see
+  wesmea_mcp_user_support) | what: the article above; from code and nl.po, not checked on screen; no code, no strings
+  (unverified: not loaded) | version: 20.0.2.2.3 -> 20.0.2.2.4
 - 2026-12-26 | Maximum updated immediately | modules: wesmea_invoice_thresholds | what: new
   `models/sale_order_line.py`, `account.move.unlink`, 2 tests added; not installed or tested | version:
   20.0.2.2.2 -> 20.0.2.2.3
