@@ -81,6 +81,8 @@ only, so the milestone rule of `wesmea_fish_invoicing` is not in it. It repeats 
 actions and the error texts: when one changed, correct it and set `documented_version` at every bump.
 
 ## Task log
+- 2026-12-31 | Test run confirms the maximum fixes | modules: wesmea_invoice_thresholds (notes only) | what:
+  the empty-action fix and the immediate update (entries below) passed in the full ee test run | version: unchanged
 - 2026-12-30 | Article corrected: lock, reset, draft invoice | modules: wesmea_invoice_thresholds (20.0.2.2.5), wesmea_office_quot
   (20.0.6.22.5), wesmea_office_google (20.0.1.7.32), wesmea_office_quot_odoo_sign (20.0.3.1.4) | what: this module: the article
   now says imports and system processes pass the lock, moving time onto a locked order is refused, switching the threshold off
