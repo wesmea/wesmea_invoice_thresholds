@@ -38,7 +38,7 @@ styles and tables only, so mail programs keep the layout).
   sudo and imports exempt. Picker prefix on the task name only with context
   `hr_timesheet_display_remaining_hours`.
 
-- **Which orders** (2.2.0, user decision): hook `_wesmea_max_applies`; `wesmea_fish_invoicing` allows a
+- **Which orders** (2.2.0, user decision): hook `_wesmea_max_applies`; `wesmea_invoice_milestone` allows a
   maximum only when milestone invoicing is off (or there are no milestone products). Down payments per
   milestone for a reached maximum were studied and rejected as too complex.
 - **Draft invoice** (2.2.0, `wesmea_max_invoice`, all three actions): one normal draft of everything to
@@ -60,7 +60,7 @@ styles and tables only, so mail programs keep the layout).
   inside `_compute_payment_state`. Tests need `self.env.cr.flush()` before checking the flag.
 - Selection labels (module constants) and the activity type name are added to the po files by hand:
   `build_po.py` misses them.
-- Hooks for `wesmea_fish_invoicing`: `_wesmea_threshold_exempt_lines` (milestone lines) and
+- Hooks for `wesmea_invoice_milestone`: `_wesmea_threshold_exempt_lines` (milestone lines) and
   `_wesmea_threshold_advance_lines` (exclude milestone advances). The "Open Down Payment" field uses
   `_wesmea_open_advance_lines` (all open ones), not the hook.
 - Amounts use `qty_to_invoice` + the tax engine, not core `untaxed_amount_to_invoice` (ignores drafts).
@@ -68,7 +68,7 @@ styles and tables only, so mail programs keep the layout).
   context flag they could forge.
 - Added as a submodule in `mnt/clients/fish-architecten` for Odoo.sh: edit under `mnt/src/` only.
 - Tests passed 2026-12-25 (17 tests, ee20 test script) and the minimum was tested by hand by the user.
-  nl/fr are filled; "advance" is "voorschot" (as in the fish module) / "acompte".
+  nl/fr are filled; "advance" is "voorschot" (as in the milestone module) / "acompte".
 
 - Tests: the `TestSaleCommon` user may not create projects, so create projects and tasks with `sudo()`.
 - Precompute trap: fields sharing one compute are left empty on `create()` when any of them is given. So
@@ -77,10 +77,13 @@ styles and tables only, so mail programs keep the layout).
 
 ## User manual
 `user_manual/facturatie_minimum_en_maximum.md` (read through `wesmea_mcp_user_support`, no dependency). Describes this module
-only, so the milestone rule of `wesmea_fish_invoicing` is not in it. It repeats the open amount formula, the modes, the
+only, so the milestone rule of `wesmea_invoice_milestone` is not in it. It repeats the open amount formula, the modes, the
 actions and the error texts: when one changed, correct it and set `documented_version` at every bump.
 
 ## Task log
+- 2026-12-31 | Milestone invoicing is its own module | modules: wesmea_invoice_thresholds (notes only),
+  wesmea_invoice_milestone (new, see there) | what: the user of the hooks is now `wesmea_invoice_milestone`
+  (before: `wesmea_fish_invoicing`); no code change | version: unchanged
 - 2026-12-31 | Test run confirms the maximum fixes | modules: wesmea_invoice_thresholds (notes only) | what:
   the empty-action fix and the immediate update (entries below) passed in the full ee test run | version: unchanged
 - 2026-12-30 | Article corrected: lock, reset, draft invoice | modules: wesmea_invoice_thresholds (20.0.2.2.5), wesmea_office_quot
